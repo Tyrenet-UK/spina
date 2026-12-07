@@ -15,7 +15,9 @@ module AttrJson
       end
 
       def spina_parts_lookup
-        @spina_parts_lookup ||= Spina::PARTS.map(&:to_type).map do |type|
+        # Tyrenet: backport of upstream Spina #1196 (no memoization). attr_json 2.x
+        # reads the part types while classes load, before Spina::PARTS is filled.
+        @spina_parts_lookup = Spina::PARTS.map(&:to_type).map do |type|
           [type.model.name, type]
         end.to_h
       end
